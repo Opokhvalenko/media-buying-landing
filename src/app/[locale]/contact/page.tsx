@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactInfo } from "@/components/sections/ContactInfo";
 import { Faq } from "@/components/sections/Faq";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { getDictionary, type Locale } from "@/content";
+import { defaultLocale, getDictionary, isLocale, type Locale } from "@/content";
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const c = getDictionary(locale).contact;
+  const loc: Locale = isLocale(locale) ? locale : defaultLocale;
+  const c = getDictionary(loc).contact;
   return { title: c.metaTitle, description: c.metaDescription };
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const c = getDictionary(locale).contact;
 
   return (

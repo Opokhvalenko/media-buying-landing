@@ -30,6 +30,7 @@ export function Faq({ content: faq }: { content: SiteContent["contact"]["faq"] }
                   <button
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${i}`}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     className="flex w-full items-center justify-between gap-3 py-[18px] text-left font-head text-[0.97rem] font-semibold text-t1 transition-colors hover:text-gold-lt"
                   >
@@ -44,9 +45,13 @@ export function Faq({ content: faq }: { content: SiteContent["contact"]["faq"] }
                     </span>
                   </button>
                 </h3>
-                {isOpen && (
-                  <p className="pb-5 text-[0.9rem] leading-[1.75] text-t2">{item.answer}</p>
-                )}
+                <p
+                  id={`faq-answer-${i}`}
+                  hidden={!isOpen}
+                  className="pb-5 text-[0.9rem] leading-[1.75] text-t2"
+                >
+                  {item.answer}
+                </p>
               </Reveal>
             );
           })}

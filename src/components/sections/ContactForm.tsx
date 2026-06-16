@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { ArrowIcon, Button } from "@/components/ui/Button";
@@ -30,6 +30,7 @@ type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 export function ContactForm({ content: f, locale }: { content: FormContent; locale: Locale }) {
   const schema = useMemo(() => buildSchema(f), [f]);
+  const [submitError, setSubmitError] = useState(false);
 
   const {
     register,
@@ -41,8 +42,17 @@ export function ContactForm({ content: f, locale }: { content: FormContent; loca
   });
 
   const onSubmit = async () => {
-    // Імітація відправки (без бекенду). Структура готова під реальний API.
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    // Імітація відправки (без бекенду). Структура готова під реальний API:
+    // тут буде fetch("/api/contact"), що кидає при не-ok відповіді → ловимо в catch.
+    setSubmitError(false);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      // await fetch(...) → if (!res.ok) throw new Error("Request failed");
+    } catch {
+      // Кидаємо далі, щоб RHF не вважав сабміт успішним (isSubmitSuccessful лишився false).
+      setSubmitError(true);
+      throw new Error("submit-failed");
+    }
   };
 
   return (
@@ -58,6 +68,15 @@ export function ContactForm({ content: f, locale }: { content: FormContent; loca
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          {submitError && (
+            <div
+              className="mb-6 rounded-[14px] border border-[rgba(232,112,96,0.3)] bg-[rgba(232,112,96,0.1)] px-[22px] py-[14px] text-center text-[0.88rem] leading-[1.6] text-danger"
+              role="alert"
+            >
+              {f.error}
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-4 max-[768px]:grid-cols-1">
             <TextField
               id="firstName"

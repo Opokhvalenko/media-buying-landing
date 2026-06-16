@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { Hero } from "@/components/sections/Hero";
 import { Partners } from "@/components/sections/Partners";
@@ -5,10 +6,11 @@ import { StatsBand } from "@/components/sections/StatsBand";
 import { TrafficSources } from "@/components/sections/TrafficSources";
 import { Verticals } from "@/components/sections/Verticals";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { getDictionary, type Locale } from "@/content";
+import { getDictionary, isLocale } from "@/content";
 
-export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
   return (

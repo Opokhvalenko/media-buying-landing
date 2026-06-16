@@ -190,6 +190,7 @@ export interface SiteContent {
       submit: string;
       submitting: string;
       success: string;
+      error: string;
       required: string;
       invalidEmail: string;
       consentRequired: string;

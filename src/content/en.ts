@@ -337,6 +337,7 @@ export const en: SiteContent = {
       submit: "Send Message",
       submitting: "Sending…",
       success: "✅  Your message has been sent! We'll get back to you within 2–4 business hours.",
+      error: "Could not send your message. Please try again or reach us on Telegram.",
       required: "This field is required",
       invalidEmail: "Invalid email address",
       consentRequired: "Consent is required",

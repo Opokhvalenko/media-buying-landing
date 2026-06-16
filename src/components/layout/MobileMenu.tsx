@@ -20,7 +20,14 @@ interface MobileMenuProps {
 }
 
 /** Повноекранне мобільне меню. Накриває навбар (z вище), блокує скрол body. */
-export function MobileMenu({ open, onClose, links, ctaPrimary, locale }: MobileMenuProps) {
+export function MobileMenu({
+  open,
+  onClose,
+  links,
+  ctaPrimary,
+  ctaGhost,
+  locale,
+}: MobileMenuProps) {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -70,6 +77,9 @@ export function MobileMenu({ open, onClose, links, ctaPrimary, locale }: MobileM
 
       <Button href={withLocale(locale, ctaPrimary.href)} className="mt-3.5">
         {ctaPrimary.label}
+      </Button>
+      <Button href={withLocale(locale, ctaGhost.href)} variant="ghost">
+        {ctaGhost.label}
       </Button>
 
       {/* Перемикачі мови та теми доступні просто в меню */}

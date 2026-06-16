@@ -1,5 +1,7 @@
 # Northpeak Media — Performance Media Buying (demo landing)
 
+**🔗 Live demo: https://media-buying-landing-rose.vercel.app**
+
 A polished, bilingual marketing landing page for a **fictional** performance media-buying agency,
 built on a modern, reusable stack. The layout is inspired by a publicly available reference design
 and rebuilt from scratch to demonstrate front-end skills. Ukrainian-first, with a full English

@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME TOKENS  (themeable — overridden per color scheme)
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --bg-0: #05070e;
+  --bg-1: #080c18;
+  --bg-2: #0c1120;
+  --bg-card: #101826;
+  --bg-card-h: #141f30;
+
+  --t1: #edf0fa;
+  --t2: #8892ae;
+  --t3: #4e5770;
+
+  --line: rgba(255, 255, 255, 0.04);
+  --line-strong: rgba(255, 255, 255, 0.08);
+
+  --gold-dim: rgba(201, 151, 59, 0.12);
+  --gold-border: rgba(201, 151, 59, 0.28);
+  --gold-glow: rgba(201, 151, 59, 0.25);
+  --blue-dim: rgba(62, 114, 236, 0.12);
+
+  --navbar-bg: rgba(5, 7, 14, 0.88);
+  --grid-line: rgba(62, 114, 236, 0.035);
+}
+
+.light {
+  color-scheme: light;
+  --bg-0: #f6f7fb;
+  --bg-1: #eceff6;
+  --bg-2: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-h: #f2f5fb;
+
+  --t1: #0d1220;
+  --t2: #515c75;
+  --t3: #8a93a8;
+
+  --line: rgba(13, 18, 32, 0.08);
+  --line-strong: rgba(13, 18, 32, 0.14);
+
+  --gold-dim: rgba(201, 151, 59, 0.14);
+  --gold-border: rgba(201, 151, 59, 0.4);
+  --gold-glow: rgba(201, 151, 59, 0.3);
+  --blue-dim: rgba(62, 114, 236, 0.1);
+
+  --navbar-bg: rgba(246, 247, 251, 0.85);
+  --grid-line: rgba(62, 114, 236, 0.06);
+}
+
+/* ============================================================
+   STATIC TOKENS  (same across themes — brand accents)
+   ============================================================ */
+@theme {
+  --color-gold: #c9973b;
+  --color-gold-lt: #e6b85c;
+  --color-blue: #3e72ec;
+  --color-blue-lt: #6090ff;
+  --color-danger: #e87060;
+  --color-success: #6ee79a;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-xl: 28px;
+
+  --animate-marquee: roll 32s linear infinite;
+  --animate-pulse-dot: bpulse 2.2s ease-in-out infinite;
+}
+
+/* Themeable tokens + fonts wired as utilities (resolve to live CSS vars). */
+@theme inline {
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-h: var(--bg-card-h);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-gold-dim: var(--gold-dim);
+  --color-gold-border: var(--gold-border);
+  --color-gold-glow: var(--gold-glow);
+  --color-blue-dim: var(--blue-dim);
+
+  --font-head: var(--font-manrope);
+  --font-body: var(--font-inter);
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bpulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+/* ============================================================
+   BASE  (у @layer base — щоб Tailwind-утиліти кольору/шрифту перемагали)
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body), sans-serif;
+    background: var(--color-bg-0);
+    color: var(--color-t1);
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-head), sans-serif;
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--color-t1);
+  }
+
+  ::selection {
+    background: rgba(201, 151, 59, 0.3);
+    color: var(--color-t1);
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   REUSABLE UTILITY CLASSES
+   ============================================================ */
+@layer components {
+  /* Section vertical rhythm — точні брейкпоінти оригіналу */
+  .section {
+    padding-block: 110px;
+  }
+  @media (max-width: 960px) {
+    .section {
+      padding-block: 76px;
+    }
+  }
+  @media (max-width: 540px) {
+    .section {
+      padding-block: 60px;
+    }
+  }
+
+  /* Gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(90deg, #c9973b 0%, #e6b85c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .text-gradient-blue {
+    background: linear-gradient(90deg, #3e72ec 0%, #6090ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Marquee fade mask */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

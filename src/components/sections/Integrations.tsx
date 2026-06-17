@@ -3,9 +3,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { SiteContent } from "@/types/content";
 
-export function TrafficSources({ content: t }: { content: SiteContent["traffic"] }) {
+export function Integrations({ content: t }: { content: SiteContent["integrations"] }) {
   return (
-    <section id="traffic" className="section bg-bg-1">
+    <section id="integrations" className="section bg-bg-1">
       <Container>
         <SectionHeading
           eyebrow={t.eyebrow}

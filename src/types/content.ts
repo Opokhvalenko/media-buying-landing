@@ -24,22 +24,35 @@ export interface Stat {
   sub: string;
 }
 
-export interface VerticalCard {
+export interface FeatureItem {
   emoji: string;
   name: string;
   desc: string;
   pill: string;
 }
 
-export interface TrafficCard {
+export interface IntegrationItem {
   emoji: string;
   name: string;
   sub: string;
 }
 
-export interface PartnerChip {
+export interface CustomerLogo {
   emoji: string;
   name: string;
+}
+
+export interface PricingPlan {
+  name: string;
+  price: string;
+  period: string;
+  desc: string;
+  features: string[];
+  cta: string;
+  /** Виділений («популярний») тариф. */
+  featured?: boolean;
+  /** Підпис-бейдж для виділеного тарифу (напр. «Популярний»). */
+  badge?: string;
 }
 
 export interface CheckItem {
@@ -108,26 +121,26 @@ export interface SiteContent {
     kpis: Kpi[];
   };
   stats: Stat[];
-  verticals: {
+  features: {
     eyebrow: string;
     titlePrefix: string;
     titleAccent: string;
     sub: string;
-    cards: VerticalCard[];
+    cards: FeatureItem[];
   };
-  traffic: {
+  integrations: {
     eyebrow: string;
     titlePrefix: string;
     titleAccent: string;
     sub: string;
-    cards: TrafficCard[];
+    cards: IntegrationItem[];
   };
-  partners: {
+  customers: {
     eyebrow: string;
     titlePrefix: string;
     titleAccent: string;
     sub: string;
-    chips: PartnerChip[];
+    logos: CustomerLogo[];
   };
   whyUs: {
     eyebrow: string;
@@ -136,6 +149,13 @@ export interface SiteContent {
     sub: string;
     checks: CheckItem[];
     cards: FeatureCard[];
+  };
+  pricing: {
+    eyebrow: string;
+    titlePrefix: string;
+    titleAccent: string;
+    sub: string;
+    plans: PricingPlan[];
   };
   cta: {
     eyebrow: string;

@@ -34,10 +34,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const loc: Locale = isLocale(locale) ? locale : defaultLocale;
-  const meta = getDictionary(loc).meta;
+  const dict = getDictionary(loc);
+  const meta = dict.meta;
+  const siteName = `${dict.brand.namePrimary} ${dict.brand.nameAccent}`;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: meta.title, template: "%s | Northpeak Media" },
+    title: { default: meta.title, template: `%s | ${siteName}` },
     description: meta.description,
     alternates: {
       canonical: `/${loc}`,
@@ -46,7 +48,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: loc === "uk" ? "uk_UA" : "en_US",
-      siteName: "Northpeak Media",
+      siteName,
       title: meta.title,
       description: meta.description,
     },

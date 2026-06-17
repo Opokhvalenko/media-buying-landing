@@ -46,7 +46,14 @@ export function HeroDashboard() {
             </div>
             <div className="mt-1 text-[0.66rem] text-t3">new feedback items</div>
           </div>
-          <svg width="126" height="30" viewBox="0 0 126 30" fill="none" className="text-gold">
+          <svg
+            width="126"
+            height="30"
+            viewBox="0 0 126 30"
+            fill="none"
+            className="text-gold"
+            aria-hidden="true"
+          >
             <path
               d={SPARK}
               stroke="currentColor"

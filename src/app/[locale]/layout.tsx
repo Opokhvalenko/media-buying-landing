@@ -21,7 +21,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://media-buying-landing-rose.vercel.app";
+const SITE_URL = "https://sentio-ai-landing.vercel.app";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

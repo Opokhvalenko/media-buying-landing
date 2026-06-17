@@ -1,6 +1,6 @@
 # Sentio AI — Customer Feedback Analytics (demo landing)
 
-**🔗 Live demo: https://media-buying-landing-rose.vercel.app**
+**🔗 Live demo: https://sentio-ai-landing.vercel.app**
 
 A polished, bilingual marketing landing page for a **fictional** AI SaaS product — a platform that
 turns scattered customer feedback (support tickets, reviews, surveys) into clear product decisions.

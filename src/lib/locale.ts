@@ -1,4 +1,5 @@
 import type { Locale } from "@/content";
+import { isExternal } from "@/lib/url";
 
 /**
  * Префіксує внутрішнє посилання поточною локаллю.
@@ -8,7 +9,7 @@ import type { Locale } from "@/content";
  *  - "/contact"     → "/uk/contact"
  */
 export function withLocale(locale: Locale, href: string): string {
-  if (/^(https?:|mailto:|tel:|#)/.test(href)) return href;
+  if (isExternal(href) || href.startsWith("#")) return href;
   if (href === "/") return `/${locale}`;
   if (href.startsWith("/#")) return `/${locale}${href.slice(1)}`;
   if (href.startsWith("/")) return `/${locale}${href}`;

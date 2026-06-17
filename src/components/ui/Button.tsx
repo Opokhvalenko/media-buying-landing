@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { isExternal } from "@/lib/url";
 
 type Variant = "primary" | "ghost" | "gold-outline";
 
@@ -30,9 +31,6 @@ type ButtonAsButton = BaseProps &
   Pick<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "disabled" | "onClick" | "form"> & {
     href?: undefined;
   };
-
-/** Зовнішні посилання (http, mailto, tel) рендеряться як <a>, внутрішні — через next/link. */
-const isExternal = (href: string) => /^(https?:|mailto:|tel:)/.test(href);
 
 export function Button(props: ButtonAsLink | ButtonAsButton) {
   const { variant = "primary", className, children } = props;
